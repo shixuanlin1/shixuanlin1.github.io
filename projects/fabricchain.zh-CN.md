@@ -22,9 +22,9 @@
 3. **排序与事实核对：**融合不同检索结果，使用 CLIP 对候选进行文本或图片重排，并结合可解释的业务规则；对价格、库存、交期等信息进行核对，缺失或过期的信息不会被当作已核实事实。
 4. **人工确认：**使用者查看候选、差异与风险，再决定是否生成待确认的业务草稿。推荐结果本身不会自动下单或报价。
 
-![织链智脑的候选面料页面，展示两条合成示例](../assets/fabricchain-synthetic-recommendations.png)
+![织链智脑的需求页面，内容为合成示例](../assets/fabricchain-request-en.png)
 
-*2026 年 11 月 30 日的合成数据流程验证截图。画面中的名称、价格、库存和交期均为示例，图片为占位图。*
+*原型合成数据流程的英文展示图：英文标签为本次作品集翻译，当前实际应用界面为中文；候选图像来自合成夹具，不是真实供应商照片。*
 
 ## 已验证到哪里
 
@@ -36,7 +36,7 @@
 
 在上述合成实验中，B5 综合检索的 NDCG@5 为 **0.8886**，加入文本与图片重排的 B7 为 **0.8743**。NDCG@5 衡量前五个结果相对于测试标签的排序情况，这两个数字不是准确率。这是同一模拟数据集上的观察，标签由规则生成，且部分配置在样本内确定，不能据此推断统计显著性或真实业务效果。它提醒我：增加模型环节并不必然改善排序，应当根据任务和证据比较。
 
-可查看[实验原始报告](fabricchain-evidence/synthetic-ranking-report-v3.md)、[指标文件](fabricchain-evidence/synthetic-ranking-metrics-v3.json)、[复跑比较记录](fabricchain-evidence/synthetic-ranking-replay-v3.json)及[证据说明](fabricchain-evidence/README.md)。当前作品集未包含实验数据集、完整代码和模型权重，读者仅凭这些文件无法独立复跑。
+可查看[英文实验摘要](fabricchain-evidence/synthetic-ranking-summary-en.md)、[实验原始报告](fabricchain-evidence/synthetic-ranking-report-v3.md)、[指标文件](fabricchain-evidence/synthetic-ranking-metrics-v3.json)、[复跑比较记录](fabricchain-evidence/synthetic-ranking-replay-v3.json)及[证据说明](fabricchain-evidence/README.md)。当前作品集未包含实验数据集、完整代码和模型权重，读者仅凭这些文件无法独立复跑。
 
 ## 我希望继续研究的问题
 

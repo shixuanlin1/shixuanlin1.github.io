@@ -1,6 +1,6 @@
 # FabricChain synthetic ranking evidence
 
-This folder contains selected, unmodified artifacts from one July 2026 engineering experiment. They are provided to make the portfolio’s claims inspectable; they are **not a complete reproduction package**.
+This folder contains an [English summary](synthetic-ranking-summary-en.md) and selected, unmodified artifacts from one July 2026 engineering experiment. They are provided to make the portfolio’s claims inspectable; they are **not a complete reproduction package**.
 
 ## Scope
 

@@ -1,51 +1,70 @@
-# FabricChain: an AI-assisted fabric sourcing prototype
+# FabricChain
 
-**Question:** How can a sourcing team find fabrics that are visually relevant *and* meet a buyer’s requirements, while retaining enough evidence for a person to make the final decision?
+**An AI-assisted sourcing prototype for finding fabric that meets a buyer’s brief.**
 
-**Status:** Functional prototype tested with synthetic data. The experiment results below are engineering evidence, not evidence of customer impact or production readiness. [中文说明](fabricchain.zh-CN.md)
+Prototype · Synthetic data · Human review
 
-## The problem I wanted to address
+[中文说明](fabricchain.zh-CN.md) · [Experiment summary](fabricchain-evidence/synthetic-ranking-summary-en.md) · [Evidence files](fabricchain-evidence/README.md) · [All projects](../README.md)
 
-In fabric sourcing, a buyer’s brief may combine a reference image, a description of the desired appearance, and conditions such as fibre composition, weight, width or certification. A fabric that looks similar can still fail a required specification. Price, stock and delivery also need checking before a salesperson can quote it.
+---
 
-I started FabricChain to explore how a system could turn that mixed brief into a shortlist that a sourcing team can inspect. I framed the product problem, shaped the workflow and evaluation objectives, and developed the prototype with AI-assisted development tools.
+## The problem
 
-## How the prototype works
+A fabric can look right and still fail a buyer’s specifications. A sourcing brief may combine a reference image, descriptions of appearance and feel, and requirements for composition, weight, width or certification. Before making a recommendation, a sourcing team also needs to check information such as price, stock and delivery.
 
-```text
-Buyer brief → Structured requirements → Constraint checks → Retrieval
-            → Ranking and fact checks → Human review → Draft
-```
+I started FabricChain to explore how a mixed text-and-image brief could become a shortlist that a person can inspect. I defined the product problem and workflow, shaped the evaluation objectives, and developed the prototype with AI-assisted development tools.
 
-1. **Structure the brief.** A rule-based parser records the requirements and identifies fields that need clarification. Required conditions are kept separate from preferences used for ranking.
-2. **Retrieve eligible candidates.** The system applies common hard-constraint checks and compares keyword, text and image retrieval methods. The local model uses a pre-trained [OpenAI CLIP ViT-B/32](https://github.com/openai/CLIP); I did not train CLIP from scratch.
-3. **Rank and check.** It combines retrieval rankings, can rerank text and image candidates with CLIP, and applies interpretable business rules. It checks available facts such as price, inventory and delivery before presenting a candidate; missing or stale facts are not treated as verified.
-4. **Keep a person in control.** The user reviews candidates and differences. The prototype can prepare a draft that requires human confirmation; a recommendation is not an automatic purchase or quotation.
+| | |
+| --- | --- |
+| **My focus** | Sourcing workflow, model-assisted retrieval, and reviewable decisions |
+| **Technology** | React, TypeScript, Python/FastAPI, and pre-trained OpenAI CLIP ViT-B/32 |
+| **Current stage** | Functional prototype evaluated with synthetic data |
+| **Decision boundary** | Recommendations and draft actions require human review |
 
-The wider prototype includes a React and TypeScript workbench, a Python/FastAPI service, an expert-review interface and an experiment console. Its evaluation code supports comparisons across keyword, vector, fusion and reranking approaches, with a shared set of constraints.
+## How it works
 
-![FabricChain candidate review screen with two synthetic fabric records](../assets/fabricchain-synthetic-recommendations.png)
+![FabricChain workflow: buyer brief, structured constraints, retrieval, fact checks, and human review](../assets/fabricchain-workflow.svg)
 
-*Candidate review during a synthetic-data smoke test, 30 November 2026. The product names, price, stock and delivery figures are examples; the screenshot does not show real supplier records. Images are placeholders.*
+1. **Structure the brief.** A rule-based parser records required conditions separately from ranking preferences and identifies information needing clarification.
+2. **Find candidates.** Shared hard-constraint checks precede keyword, text and image retrieval. The system combines rankings and can rerank candidates with CLIP.
+3. **Review the evidence.** Business rules and fact checks surface differences and missing or stale sourcing information. The reviewer decides what needs further verification.
+4. **Prepare a draft.** Selected candidates can be assembled into a draft for human confirmation. The prototype does not automatically place an order or send a quote.
 
-## What I tested and learned
+## Prototype walkthrough
 
-| Evidence | What it shows | What it does not establish |
-| --- | --- | --- |
-| Prototype smoke test | A sample brief produced two candidates in the workbench, with review and draft steps visible. | Recommendation accuracy, usability with real buyers, or time saved. |
-| Synthetic ranking comparison | One recorded experiment compared eight methods on 300 synthetic fabric records and 48 synthetic queries, using 14,400 rule-generated query–candidate labels. It also recorded a replay comparison. | Expert agreement, customer acceptance, real-world generalisation, or commercial benefit. |
-| Model boundary | CLIP is a pre-trained image/text model integrated into the retrieval experiment. Separate exploratory work examined a Qwen LoRA approach to parsing requirements. | A newly trained foundation model, validated LLM extraction accuracy, or a deployed Qwen-based decision maker. |
+The images below show a locally replayed synthetic sample in the prototype. **Their English labels are a presentation translation; the current application interface is in Chinese.** The fabric images are generated fixture illustrations, not supplier photographs.
 
-In that synthetic ranking run, the reported NDCG@5 was **0.8886 for B5** (the combined retrieval method) and **0.8743 for B7** (which adds text and image reranking). NDCG@5 measures how well the top five items are ordered against the test labels; these figures are not accuracy percentages. This is an observation on one artificial fixture, with rule-generated labels and an in-sample configuration; it is not proof of a statistically significant difference or of performance on real fabrics. It prompted me to ask whether adding model stages improves the decisions people actually need to make, rather than assuming that a more complex pipeline is better.
+![English presentation of two synthetic fabric candidates and their review details](../assets/fabricchain-candidates-en.png)
 
-The original [experiment report](fabricchain-evidence/synthetic-ranking-report-v3.md), [machine-readable metrics](fabricchain-evidence/synthetic-ranking-metrics-v3.json), and [replay comparison record](fabricchain-evidence/synthetic-ranking-replay-v3.json) are included for inspection. The underlying dataset, full code and model weights are not part of this portfolio, so these files alone do not allow an independent rerun. More detail on their scope is in the [evidence note](fabricchain-evidence/README.md).
+*01 — Two synthetic candidates with their generated fixture images, differences and example sourcing facts.*
 
-## Questions I want to investigate next
+<details>
+<summary><strong>View the sample request form</strong></summary>
+<p><img src="../assets/fabricchain-request-en.png" alt="English presentation of the FabricChain request form with a synthetic buyer brief"></p>
+<p><em>02 — A sample brief separates required fabric weight from colour and composition preferences.</em></p>
+</details>
 
-- **Evaluation:** With consented real or de-identified briefs and independently judged candidate labels, how do keyword retrieval, CLIP and hybrid ranking compare on recall, ranking quality and constraint violations?
-- **Human–AI collaboration:** When does a ranked shortlist reduce the time to a *verified* shortlist, and when does checking model suggestions add work or create misleading confidence?
-- **Accountability:** How should the system show missing facts, conflicting constraints and uncertainty so that a reviewer can decide when to ask a supplier or buyer for clarification?
+## Evaluation: what the evidence shows
 
-These are prospective questions, not completed studies. The current prototype has no verified customer study, independent expert-labelled evaluation or demonstrated business outcome. My next step is to obtain authorized evaluation data, define baselines and labels before testing, and include negative as well as positive cases.
+One engineering experiment compared eight retrieval and ranking methods using **300 synthetic fabric records**, **48 synthetic queries** and **14,400 rule-generated query–candidate labels**. Its recorded replay comparison passed the listed checks in the original environment. The labels were not expert judgments.
 
-[中文说明](fabricchain.zh-CN.md) · [Evidence note](fabricchain-evidence/README.md) · [Earlier retrieval diagram](../assets/portfolio-fabric-system.svg) · [Earlier website case](https://shixuanlin.com/projects/fabricchain-intelligence) · [More projects](../README.md)
+| Synthetic ranking result | NDCG@5 |
+| --- | ---: |
+| B5 · Combined retrieval | 0.8886 |
+| B7 · B5 plus text and image reranking | 0.8743 |
+
+NDCG@5 measures the order of the top five results against the test labels; these values are not accuracy percentages. On this fixture, adding the B7 reranking stages did not improve the reported score. The B6 safeguard was configured in-sample, so the comparison is a starting point for questions, not evidence of general or statistically significant performance.
+
+[Read the English experiment summary](fabricchain-evidence/synthetic-ranking-summary-en.md) · [Inspect the original report and metrics](fabricchain-evidence/README.md)
+
+## What I want to investigate next
+
+- **Retrieval and evaluation:** How do keyword, CLIP and hybrid approaches compare on authorized real or de-identified briefs with independently judged labels?
+- **Human–AI collaboration:** When does a ranked shortlist reduce the time needed to reach a *verified* shortlist, and when does reviewing it add work or create misplaced confidence?
+- **Accountability:** How should missing facts, conflicting requirements and uncertainty be presented so a reviewer knows when to seek clarification?
+
+These are prospective research questions. The current evidence does not establish real-world recommendation accuracy, customer acceptance, time saved, commercial benefit or production readiness. The underlying dataset, complete source and model weights are not included in this portfolio, so the attached reports alone do not enable an independent rerun.
+
+---
+
+[中文说明](fabricchain.zh-CN.md) · [Earlier website case](https://shixuanlin.com/projects/fabricchain-intelligence) · [More projects](../README.md)
