@@ -23,7 +23,7 @@ I started FabricChain to explore how a mixed text-and-image brief could become a
 
 ## How it works
 
-![FabricChain workflow: buyer brief, structured constraints, retrieval, fact checks, and human review](../assets/fabricchain-workflow.svg)
+![FabricChain workflow: buyer brief, structured constraints, retrieval, fact checks, and human review](../assets/fabricchain-workflow-v2.svg)
 
 1. **Structure the brief.** A rule-based parser records required conditions separately from ranking preferences and identifies information needing clarification.
 2. **Find candidates.** Shared hard-constraint checks precede keyword, text and image retrieval. The system combines rankings and can rerank candidates with CLIP.
